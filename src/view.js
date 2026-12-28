@@ -1,4 +1,4 @@
-import place, { alignText, clearPlace } from './utils/place';
+import place, { alignText, clearPlace, fit } from './utils/place';
 
 const items = [];
 // a mouse or trackpad; touch screens open the panel with a tap
@@ -33,6 +33,13 @@ const setup = el => {
 				alignText(el, panel);
 			} else {
 				place(el, panel, config);
+				fit(el, panel, config);
+			}
+		},
+		// the screen got taller or shorter: only the height of a tall panel changes
+		fit() {
+			if (!inOverlay(el)) {
+				fit(el, panel, config);
 			}
 		},
 		set(open) {
@@ -53,12 +60,25 @@ const setup = el => {
 		}
 	};
 
-	el.addEventListener('mouseenter', () => hover() && item.set(true));
+	el.addEventListener('mouseenter', () => {
+		if (!hover()) {
+			return;
+		}
+		// Open delay: a mouse that only passes over the item leaves before the panel opens
+		if (config.delay > 0 && !item.open) {
+			clearTimeout(timer);
+			timer = setTimeout(() => item.set(true), config.delay);
+		} else {
+			item.set(true);
+		}
+	});
 	el.addEventListener('mouseleave', () => {
 		if (hover()) {
-			// time to cross the gap between the item and the panel
+			// a panel still waiting for its Open delay stays closed; an open one gets time to cross the gap between the item and the panel
 			clearTimeout(timer);
-			timer = setTimeout(() => item.set(false), 250);
+			if (item.open) {
+				timer = setTimeout(() => item.set(false), 250);
+			}
 		}
 	});
 
@@ -98,12 +118,11 @@ const boot = () => {
 
 	let width = window.innerWidth;
 	window.addEventListener('resize', () => {
-		// phones fire resize while scrolling (the address bar), only a real width change matters
-		if (width === window.innerWidth) {
-			return;
-		}
+		// phones fire resize while scrolling (the address bar), only a real width change moves the panel;
+		// a height change only refits a tall panel
+		const moved = width !== window.innerWidth;
 		width = window.innerWidth;
-		items.forEach(item => item.open && item.position());
+		items.forEach(item => item.open && (moved ? item.position() : item.fit()));
 	});
 };
 

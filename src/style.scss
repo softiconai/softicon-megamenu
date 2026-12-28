@@ -36,6 +36,41 @@
 	}
 }
 
+// the item's icon takes the text's size and color
+.almm_icon {
+	display: inline-block;
+	margin-inline-end: 0.35em;
+	vertical-align: -0.15em;
+
+	svg {
+		display: block;
+		width: 1em;
+		height: 1em;
+		fill: none;
+		stroke: currentColor;
+	}
+}
+
+.wp-block-navigation-item__label + .almm_icon {
+	margin-inline: 0.35em 0;
+}
+
+// a short tag like "New" after the text
+.almm_badge {
+	display: inline-block;
+	margin-inline-start: 0.45em;
+	padding: 0.2em 0.6em;
+	border-radius: 999px;
+	background: var(--almm-badge-bg, var(--wp--preset--color--contrast, #1e1e1e));
+	color: var(--almm-badge-color, var(--wp--preset--color--base, #fff));
+	font-size: 0.7em;
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+	vertical-align: 0.15em;
+}
+
 .almm_item.is-open .almm_arrow svg {
 	transform: rotate(180deg);
 }
@@ -91,7 +126,26 @@
 .almm_item:not(.almm_js):hover > .almm_panel,
 .almm_item:not(.almm_js):focus-within > .almm_panel {
 	display: block;
-	animation: almm_in 0.18s ease;
+	animation: var(--almm-anim, almm_in 0.18s ease);
+}
+
+// the animation chosen in Behavior; "Fade up" (almm_in) is the default and has no class.
+// Not inherited, so a mega menu inside a panel keeps its own.
+@property --almm-anim {
+	syntax: "*";
+	inherits: false;
+}
+
+.almm_anim_none > .almm_panel {
+	--almm-anim: none;
+}
+
+.almm_anim_fade > .almm_panel {
+	--almm-anim: almm_fade 0.18s ease;
+}
+
+.almm_anim_slide-down > .almm_panel {
+	--almm-anim: almm_slide 0.22s ease-out;
 }
 
 @keyframes almm_in {
@@ -101,9 +155,44 @@
 	}
 }
 
+@keyframes almm_fade {
+	from {
+		opacity: 0;
+	}
+}
+
+// unrolls from the top edge; the wide sides keep the shadow in view
+@keyframes almm_slide {
+	from {
+		clip-path: inset(0 -60px 100% -60px);
+	}
+
+	to {
+		clip-path: inset(0 -60px -60px -60px);
+	}
+}
+
+// a panel taller than the space under the menu gets that space as its height (view.js) and scrolls inside
+.almm_tall > .almm_panel {
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+// the scrolling panel cuts off its own ::before, so the item keeps the mouse "inside" over the gap
+.almm_tall.is-open::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	right: 0;
+	left: 0;
+	height: var(--almm-gap, 0px);
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.almm_item .almm_panel {
 		animation: none;
+		// beats the open rules above, which set the animation with a stronger selector
+		--almm-anim: none !important;
 	}
 
 	.almm_arrow svg {

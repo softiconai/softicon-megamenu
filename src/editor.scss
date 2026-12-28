@@ -29,6 +29,28 @@
 	}
 }
 
+// the item's icons, a grid of small buttons; the line drawings have no fill
+.almmIcons {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(32px, 1fr));
+	gap: 4px;
+
+	.components-button {
+		justify-content: center;
+	}
+
+	.components-button svg {
+		fill: none;
+		stroke: currentColor;
+	}
+
+	// "No icon" is a filled drawing
+	.components-button:first-child svg {
+		fill: currentColor;
+		stroke: none;
+	}
+}
+
 .almmUrl {
 	width: 100%;
 

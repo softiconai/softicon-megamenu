@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SoftIcon Mega Menu 1.3.1\n"
+"Project-Id-Version: SoftIcon Mega Menu 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/softicon-mega-menu\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T09:47:34+00:00\n"
+"POT-Creation-Date: 2026-12-28T15:15:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: softicon-mega-menu\n"
@@ -35,7 +35,7 @@ msgid "https://profiles.wordpress.org/softiconai/"
 msgstr ""
 
 #. translators: %s: the menu item's label
-#: build/render.php:52
+#: build/render.php:71
 #, php-format
 msgid "%s submenu"
 msgstr ""
@@ -60,6 +60,7 @@ msgstr ""
 #: includes/patterns.php:35
 #: includes/patterns.php:47
 #: includes/patterns.php:117
+#: build/index.js:2
 msgid "Shop"
 msgstr ""
 
@@ -107,6 +108,7 @@ msgstr ""
 
 #: includes/patterns.php:47
 #: includes/patterns.php:117
+#: build/index.js:2
 msgid "Sale"
 msgstr ""
 
@@ -138,6 +140,7 @@ msgstr ""
 
 #: includes/patterns.php:49
 #: includes/patterns.php:119
+#: build/index.js:2
 msgid "Shipping"
 msgstr ""
 
@@ -310,11 +313,175 @@ msgid "Click"
 msgstr ""
 
 #: build/index.js:2
+msgid "None"
+msgstr ""
+
+#: build/index.js:2
+msgid "Fade"
+msgstr ""
+
+#: build/index.js:2
+msgid "Fade up"
+msgstr ""
+
+#: build/index.js:2
+msgid "Slide down"
+msgstr ""
+
+#: build/index.js:2
 msgid "Show panel"
 msgstr ""
 
 #: build/index.js:2
 msgid "Go to link"
+msgstr ""
+
+#: build/index.js:2
+msgid "Before"
+msgstr ""
+
+#: build/index.js:2
+msgid "After"
+msgstr ""
+
+#: build/index.js:2
+msgid "Home"
+msgstr ""
+
+#: build/index.js:2
+msgid "Cart"
+msgstr ""
+
+#: build/index.js:2
+msgid "Tag"
+msgstr ""
+
+#: build/index.js:2
+msgid "Gift"
+msgstr ""
+
+#: build/index.js:2
+msgid "Star"
+msgstr ""
+
+#: build/index.js:2
+msgid "Heart"
+msgstr ""
+
+#: build/index.js:2
+msgid "Bolt"
+msgstr ""
+
+#: build/index.js:2
+msgid "Sparkle"
+msgstr ""
+
+#: build/index.js:2
+msgid "User"
+msgstr ""
+
+#: build/index.js:2
+msgid "Team"
+msgstr ""
+
+#: build/index.js:2
+msgid "Email"
+msgstr ""
+
+#: build/index.js:2
+msgid "Phone"
+msgstr ""
+
+#: build/index.js:2
+msgid "Chat"
+msgstr ""
+
+#: build/index.js:2
+msgid "Bell"
+msgstr ""
+
+#: build/index.js:2
+msgid "Info"
+msgstr ""
+
+#: build/index.js:2
+msgid "Check"
+msgstr ""
+
+#: build/index.js:2
+msgid "Grid"
+msgstr ""
+
+#: build/index.js:2
+msgid "Menu"
+msgstr ""
+
+#: build/index.js:2
+msgid "Book"
+msgstr ""
+
+#: build/index.js:2
+msgid "Document"
+msgstr ""
+
+#: build/index.js:2
+msgid "Image"
+msgstr ""
+
+#: build/index.js:2
+msgid "Video"
+msgstr ""
+
+#: build/index.js:2
+msgid "Calendar"
+msgstr ""
+
+#: build/index.js:2
+msgid "Clock"
+msgstr ""
+
+#: build/index.js:2
+msgid "Location"
+msgstr ""
+
+#: build/index.js:2
+msgid "Globe"
+msgstr ""
+
+#: build/index.js:2
+msgid "Search"
+msgstr ""
+
+#: build/index.js:2
+msgid "Settings"
+msgstr ""
+
+#: build/index.js:2
+msgid "Lock"
+msgstr ""
+
+#: build/index.js:2
+msgid "Download"
+msgstr ""
+
+#: build/index.js:2
+msgid "Arrow"
+msgstr ""
+
+#: build/index.js:2
+msgid "External link"
+msgstr ""
+
+#: build/index.js:2
+msgid "Briefcase"
+msgstr ""
+
+#: build/index.js:2
+msgid "Flag"
+msgstr ""
+
+#: build/index.js:2
+msgid "Bookmark"
 msgstr ""
 
 #: build/index.js:2
@@ -355,6 +522,62 @@ msgstr ""
 
 #: build/index.js:2
 msgid "More plugins"
+msgstr ""
+
+#: build/index.js:2
+msgid "Size and position"
+msgstr ""
+
+#: build/index.js:2
+msgid "Width"
+msgstr ""
+
+#: build/index.js:2
+msgid "Content and Wide follow your theme's layout widths. Full spans the whole screen. The panel never gets wider than the screen."
+msgstr ""
+
+#: build/index.js:2
+msgid "Custom width (px)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Position"
+msgstr ""
+
+#: build/index.js:2
+msgid "Center puts the panel in the middle of the screen. Left and Right line it up with the menu item."
+msgstr ""
+
+#: build/index.js:2
+msgid "Space above (px)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Moves the panel down, for example to the bottom of a tall header."
+msgstr ""
+
+#: build/index.js:2
+msgid "Panel style"
+msgstr ""
+
+#: build/index.js:2
+msgid "Padding (px)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Rounded corners (px)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Shadow"
+msgstr ""
+
+#: build/index.js:2
+msgid "Background"
+msgstr ""
+
+#: build/index.js:2
+msgid "Text"
 msgstr ""
 
 #: build/index.js:2
@@ -426,6 +649,18 @@ msgid "To rename or delete a panel, go to Appearance → Editor → Patterns →
 msgstr ""
 
 #: build/index.js:2
+msgid "Icon"
+msgstr ""
+
+#: build/index.js:2
+msgid "A small icon beside the menu item text. It takes the text's size and color."
+msgstr ""
+
+#: build/index.js:2
+msgid "No icon"
+msgstr ""
+
+#: build/index.js:2
 msgid "Under Panel, pick a design and click \"Create panel\"."
 msgstr ""
 
@@ -458,6 +693,34 @@ msgid "Menu item link"
 msgstr ""
 
 #: build/index.js:2
+msgid "Icon and badge"
+msgstr ""
+
+#: build/index.js:2
+msgid "Icon position"
+msgstr ""
+
+#: build/index.js:2
+msgid "Badge"
+msgstr ""
+
+#: build/index.js:2
+msgid "A short tag after the menu item text, like New or Sale. Up to 12 characters."
+msgstr ""
+
+#: build/index.js:2
+msgid "For example: New"
+msgstr ""
+
+#: build/index.js:2
+msgid "Badge text"
+msgstr ""
+
+#: build/index.js:2
+msgid "Badge background"
+msgstr ""
+
+#: build/index.js:2
 msgid "Behavior"
 msgstr ""
 
@@ -470,6 +733,22 @@ msgid "Hover opens the panel when the mouse is over the item. Touch screens and 
 msgstr ""
 
 #: build/index.js:2
+msgid "Open delay (ms)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Waits this long before hover opens the panel, so a mouse that only passes over the item does not open it. 0 opens it at once. Clicks, taps and keys never wait."
+msgstr ""
+
+#: build/index.js:2
+msgid "Animation"
+msgstr ""
+
+#: build/index.js:2
+msgid "How the panel appears. Visitors whose device asks for less motion see it without animation."
+msgstr ""
+
+#: build/index.js:2
 msgid "On phones"
 msgstr ""
 
@@ -479,62 +758,6 @@ msgstr ""
 
 #: build/index.js:2
 msgid "On phones the panel opens under the item inside the menu."
-msgstr ""
-
-#: build/index.js:2
-msgid "Size and position"
-msgstr ""
-
-#: build/index.js:2
-msgid "Width"
-msgstr ""
-
-#: build/index.js:2
-msgid "Content and Wide follow your theme's layout widths. Full spans the whole screen. The panel never gets wider than the screen."
-msgstr ""
-
-#: build/index.js:2
-msgid "Custom width (px)"
-msgstr ""
-
-#: build/index.js:2
-msgid "Position"
-msgstr ""
-
-#: build/index.js:2
-msgid "Center puts the panel in the middle of the screen. Left and Right line it up with the menu item."
-msgstr ""
-
-#: build/index.js:2
-msgid "Space above (px)"
-msgstr ""
-
-#: build/index.js:2
-msgid "Moves the panel down, for example to the bottom of a tall header."
-msgstr ""
-
-#: build/index.js:2
-msgid "Panel style"
-msgstr ""
-
-#: build/index.js:2
-msgid "Padding (px)"
-msgstr ""
-
-#: build/index.js:2
-msgid "Rounded corners (px)"
-msgstr ""
-
-#: build/index.js:2
-msgid "Shadow"
-msgstr ""
-
-#: build/index.js:2
-msgid "Background"
-msgstr ""
-
-#: build/index.js:2
-msgid "Text"
 msgstr ""
 
 #: build/index.js:2

@@ -4,7 +4,7 @@ import { alignOptions, widthOptions } from '../../../../utils/options';
 import { ColorRow, FieldHead, Panel, Reset, Tiles, ToggleRow } from '../../../../vendor/softicon-tools/components/Panels';
 
 // a slider with its name, tip and Reset
-const Range = ({ label, tip, value, reset, onChange, ...props }) => <div>
+export const Range = ({ label, tip, value, reset, onChange, ...props }) => <div>
 	<FieldHead label={label} tip={tip} action={<Reset onClick={() => onChange(reset)} disabled={reset === value} />} />
 	<RangeControl label={label} hideLabelFromVision value={value} onChange={val => onChange(val ?? reset)} __nextHasNoMarginBottom {...props} />
 </div>;

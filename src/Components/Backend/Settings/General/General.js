@@ -7,9 +7,11 @@ import { URLInput } from '@wordpress/block-editor';
 import { Button, ExternalLink, Notice, SelectControl, Spinner, TextControl } from '@wordpress/components';
 import { addQueryArgs, cleanForSlug } from '@wordpress/url';
 import { decodeEntities } from '@wordpress/html-entities';
-import { FieldHead, HelpCards, Panel, Tiles } from '../../../../vendor/softicon-tools/components/Panels';
-import { guideUrl, helpCards, mobileOptions, openOptions } from '../../../../utils/options';
+import { ColorRow, FieldHead, HelpCards, Panel, Tiles } from '../../../../vendor/softicon-tools/components/Panels';
+import { animationOptions, guideUrl, helpCards, iconPositionOptions, itemIconOptions, mobileOptions, openOptions } from '../../../../utils/options';
+import { icons, itemIcon } from '../../../../utils/icons';
 import { uniqueSlug } from '../../../../utils/functions';
+import { Range } from '../Style/Style';
 
 const PARTS = ['postType', 'wp_template_part', { per_page: -1 }];
 // the ready-made designs are block patterns in this category (includes/patterns.php)
@@ -92,8 +94,17 @@ const PanelPicker = ({ menuSlug, setAttributes }) => {
 	</>;
 };
 
+// the item's icon as a grid of small buttons, "No icon" first
+const IconPicker = ({ value, onChange }) => <div>
+	<FieldHead label={__('Icon', 'softicon-mega-menu')} tip={__('A small icon beside the menu item text. It takes the text\'s size and color.', 'softicon-mega-menu')} />
+	<div className='almmIcons' role='group' aria-label={__('Icon', 'softicon-mega-menu')}>
+		<Button icon={icons.none} label={__('No icon', 'softicon-mega-menu')} isPressed={!value} onClick={() => onChange('')} size='compact' />
+		{itemIconOptions.map(option => <Button key={option.value} icon={itemIcon(option.value)} label={option.label} isPressed={value === option.value} onClick={() => onChange(option.value)} size='compact' />)}
+	</div>
+</div>;
+
 const General = ({ attributes, setAttributes }) => {
-	const { url, menuSlug, openOn, mobile } = attributes;
+	const { url, menuSlug, openOn, openDelay = 0, animation = 'fade-up', mobile, icon = '', iconPosition = 'before', badge = '', badgeColor = '', badgeBg = '' } = attributes;
 	const set = key => val => setAttributes({ [key]: val });
 
 	return <>
@@ -118,8 +129,28 @@ const General = ({ attributes, setAttributes }) => {
 			</div>
 		</Panel>
 
+		<Panel id='icon' title={__('Icon and badge', 'softicon-mega-menu')}>
+			<IconPicker value={icon} onChange={set('icon')} />
+
+			{icon && <Tiles label={__('Icon position', 'softicon-mega-menu')} value={iconPosition} options={iconPositionOptions} onChange={set('iconPosition')} />}
+
+			<div>
+				<FieldHead label={__('Badge', 'softicon-mega-menu')} tip={__('A short tag after the menu item text, like New or Sale. Up to 12 characters.', 'softicon-mega-menu')} />
+				<TextControl label={__('Badge', 'softicon-mega-menu')} hideLabelFromVision placeholder={__('For example: New', 'softicon-mega-menu')} value={badge} maxLength={12} onChange={set('badge')} __nextHasNoMarginBottom __next40pxDefaultSize />
+			</div>
+
+			{badge.trim() && <div className='siColors'>
+				<ColorRow label={__('Badge text', 'softicon-mega-menu')} value={badgeColor} onChange={set('badgeColor')} />
+				<ColorRow label={__('Badge background', 'softicon-mega-menu')} value={badgeBg} onChange={set('badgeBg')} />
+			</div>}
+		</Panel>
+
 		<Panel id='behavior' title={__('Behavior', 'softicon-mega-menu')}>
 			<Tiles label={__('Open on', 'softicon-mega-menu')} tip={__('Hover opens the panel when the mouse is over the item. Touch screens and keyboards always open it with a tap or Enter.', 'softicon-mega-menu')} value={openOn} options={openOptions} onChange={set('openOn')} />
+
+			{'hover' === openOn && <Range label={__('Open delay (ms)', 'softicon-mega-menu')} tip={__('Waits this long before hover opens the panel, so a mouse that only passes over the item does not open it. 0 opens it at once. Clicks, taps and keys never wait.', 'softicon-mega-menu')} value={openDelay} reset={0} onChange={set('openDelay')} min={0} max={500} step={50} />}
+
+			<Tiles label={__('Animation', 'softicon-mega-menu')} tip={__('How the panel appears. Visitors whose device asks for less motion see it without animation.', 'softicon-mega-menu')} value={animation} options={animationOptions} onChange={set('animation')} />
 
 			{url ? <Tiles label={__('On phones', 'softicon-mega-menu')} tip={__('Inside the Navigation block\'s phone menu, show the panel under the item or just go to the link.', 'softicon-mega-menu')} value={mobile} options={mobileOptions} onChange={set('mobile')} />
 				: <p className='almmHelp'>{__('On phones the panel opens under the item inside the menu.', 'softicon-mega-menu')}</p>}

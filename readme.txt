@@ -4,7 +4,7 @@ Tags: mega menu, menu, navigation, block, block theme
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.1
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -47,11 +47,15 @@ The Help panel in the block settings links to this guide, and so does the Panel 
 * Create, choose and edit panels right from the block settings, with a short how-to in the Help panel
 * Turn any menu link into a mega menu (and back) with Transform, keeping its text and link
 * Open on hover or on click
+* Open delay for hover, so a mouse that only passes over the menu does not open the panel
+* Opening animation: none, fade, fade up or slide down (no animation for visitors who ask for less motion)
 * Panel width: content, wide, full screen or a custom width
 * Panel position: centered on the screen, or lined up with the menu item
-* Panel always stays inside the screen
+* Panel always stays inside the screen: a panel taller than the screen scrolls inside, without scrolling the page
+* Current page highlight: the item gets the same current-menu-item and current-menu-ancestor classes and aria-current as core menu links, also when the page is linked inside its panel
 * Space above the panel, padding, rounded corners, shadow, background and text colors
 * Optional link on the menu item text, with a small arrow that opens the panel
+* Icon and badge: an icon before or after the menu item text, picked from 39 built-in icons that take the text's size and color, and a short badge like "New" or "Sale" with its own colors
 * Phones: the panel opens inside the Navigation block's phone menu, or the item just goes to its link
 * Keyboard friendly: Enter or Space opens a panel, Escape closes it, Tab out closes it
 * Preview the panel in the editor
@@ -68,7 +72,7 @@ The plugin does not connect to any external service. The Help panel in the block
 
 = Libraries =
 
-The plugin does not bundle any third-party library. Its scripts use only the packages that come with WordPress (`@wordpress/blocks`, `@wordpress/block-editor`, `@wordpress/components` and others), loaded from WordPress itself. The settings panel helpers in `src/vendor/softicon-tools` are our own code, released under the same GPLv3 or later license as the plugin. All icons were drawn for this plugin.
+The plugin does not bundle any third-party library. Its scripts use only the packages that come with WordPress (`@wordpress/blocks`, `@wordpress/block-editor`, `@wordpress/components` and others), loaded from WordPress itself. The settings panel helpers in `src/vendor/softicon-tools` are our own code, released under the same GPLv3 or later license as the plugin. All icons were drawn for this plugin, including the menu item icons in `includes/icons.json` (inline SVG, GPLv3 or later like the plugin, no icon font and nothing loaded from other sites).
 
 = Images =
 
@@ -129,6 +133,15 @@ Ask in the [support forum](https://wordpress.org/support/plugin/softicon-mega-me
 
 == Changelog ==
 
+= 1.4.0 =
+* New: icon and badge (General → Icon and badge). Show an icon before or after the menu item text, chosen from 39 built-in icons (home, shop, cart, sale, gift, user, mail, phone and more), drawn as inline SVG that takes the text's size and color. Add a short badge like "New" or "Sale" (up to 12 characters) with its own text and background colors. Menu items without them look the same as before.
+* New: a panel taller than the screen now fits between the menu and the bottom of the screen and scrolls inside, without scrolling the page behind it. Panels that fit are not changed.
+* New: current page highlight. When the item's link is the page being viewed, it gets the current-menu-item class and aria-current="page", like core menu links; when a link inside its panel is that page, the item gets current-menu-ancestor and the link gets aria-current. Done on the server, so it works with page caching and without JavaScript.
+* New: Animation setting (Behavior): none, fade, fade up or slide down. Fade up stays the default, so existing menus look the same.
+* New: Open delay setting for hover (0 to 500 ms). The default 0 opens the panel at once, as before. Clicks, taps and keys never wait.
+* Fixed: visitors whose device asks for less motion now really get no opening animation.
+* Fixed: a Mega Menu block installed from the inserter's search now shows its real look in the editor right away, without reloading the page.
+
 = 1.3.1 =
 * Changed: the video guide is new for 1.3.0, with ready-made designs and without the old Mega Menus page.
 * New: a "Watch the 2-minute guide" link in the Panel section until you choose a panel.
@@ -156,3 +169,8 @@ Ask in the [support forum](https://wordpress.org/support/plugin/softicon-mega-me
 
 = 1.0.0 =
 * First release.
+
+== Upgrade Notice ==
+
+= 1.4.0 =
+Item icons and badges, opening animations, hover delay, current page highlight and scrolling tall panels. All optional: existing menus look and work as before.

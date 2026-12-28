@@ -22,6 +22,18 @@ export const cssVars = attributes => {
 	return vars;
 };
 
+// the badge's colors, the same css variables render.php puts on it (includes/block.php label())
+export const badgeVars = ({ badgeColor, badgeBg }) => {
+	const vars = {};
+	if (badgeColor) {
+		vars['--almm-badge-color'] = badgeColor;
+	}
+	if (badgeBg) {
+		vars['--almm-badge-bg'] = badgeBg;
+	}
+	return vars;
+};
+
 // a slug for a new panel that no other template part uses
 export const uniqueSlug = (base, taken) => {
 	const slug = base || 'mega-menu';

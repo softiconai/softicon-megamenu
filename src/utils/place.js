@@ -2,7 +2,31 @@
 // always inside the screen. Used on the page (view.js) and for the editor preview.
 const GUTTER = 16;
 
-export const clearPlace = panel => ['left', 'width', 'max-width', 'text-align'].forEach(prop => panel.style.removeProperty(prop));
+// a panel shorter than this keeps its height even when the menu is low on the screen
+const MIN_HEIGHT = 160;
+
+export const clearPlace = panel => {
+	['left', 'width', 'max-width', 'max-height', 'text-align'].forEach(prop => panel.style.removeProperty(prop));
+	panel.parentElement.classList.remove('almm_tall');
+};
+
+// a panel taller than the space between its top and the bottom of the screen gets that space as its
+// height and scrolls inside (.almm_tall); a panel that fits is left as it is. Call it after place().
+export const fit = (item, panel, { width }) => {
+	const scroll = panel.scrollTop;
+	item.classList.remove('almm_tall');
+	panel.style.removeProperty('max-height');
+
+	const gutter = 'full' === width ? 0 : GUTTER;
+	// offsetTop is measured without the opening animation's transform
+	const top = item.getBoundingClientRect().top + panel.offsetTop;
+	const space = Math.max(MIN_HEIGHT, Math.floor(item.ownerDocument.documentElement.clientHeight - top - gutter));
+	if (panel.offsetHeight > space) {
+		panel.style.maxHeight = `${space}px`;
+		item.classList.add('almm_tall');
+		panel.scrollTop = scroll;
+	}
+};
 
 // the phone menu lines its items up with align-items, the panel's text follows it
 export const alignText = (item, panel) => {
